@@ -1,0 +1,137 @@
+:root{
+  --bg-start: #eaf0ff;
+  --bg-end: #f7fbff;
+  --card-bg: #ffffff;
+  --accent: #4a78ff;
+  --accent-2: #2d59e6;
+  --muted: #6b7280;
+  --radius: 12px;
+  --shadow: 0 8px 24px rgba(28,40,80,0.08);
+  --glass: rgba(255,255,255,0.6);
+}
+
+/* Page background and centering */
+*{box-sizing:border-box}
+html,body{
+  height:100%;
+  margin:0;
+  font-family: Inter, "Segoe UI", Roboto, Arial, sans-serif;
+  background: linear-gradient(180deg,var(--bg-start),var(--bg-end));
+  -webkit-font-smoothing:antialiased;
+  color:#111827;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:28px;
+}
+
+/* Main card */
+.caixa{
+  width:100%;
+  max-width:420px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.9), var(--card-bg));
+  border-radius:var(--radius);
+  box-shadow: var(--shadow);
+  padding:28px;
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(60,70,120,0.04);
+  transition: transform 220ms ease, box-shadow 220ms ease;
+}
+
+/* small hover lift when mouse on card (desktop) */
+@media (hover:hover){
+  .caixa:hover{
+    transform: translateY(-6px);
+    box-shadow: 0 18px 40px rgba(28,40,80,0.12);
+  }
+}
+
+/* Heading */
+h2{
+  margin:0 0 18px 0;
+  font-size:20px;
+  letter-spacing: -0.2px;
+  text-align:center;
+  color:#0f1724;
+}
+
+/* Inputs */
+input{
+  width:100%;
+  height:44px;
+  padding:10px 12px;
+  margin-bottom:12px;
+  border-radius:10px;
+  border:1px solid rgba(15,23,36,0.06);
+  background: linear-gradient(180deg, rgba(250,250,252,0.9), rgba(243,245,250,0.9));
+  font-size:15px;
+  color:#0f1724;
+  transition: box-shadow .15s ease, border-color .15s ease, transform .08s ease;
+  outline:none;
+}
+
+/* focus state */
+input:focus{
+  border-color: var(--accent);
+  box-shadow: 0 6px 20px rgba(74,120,255,0.12);
+  transform: translateY(-1px);
+}
+
+/* Placeholder color */
+::placeholder{
+  color:#9aa3b2;
+}
+
+/* Primary button */
+button{
+  width:100%;
+  height:44px;
+  border:0;
+  border-radius:10px;
+  background: linear-gradient(90deg,var(--accent),var(--accent-2));
+  color:white;
+  font-weight:600;
+  font-size:15px;
+  cursor:pointer;
+  box-shadow: 0 8px 18px rgba(74,120,255,0.14);
+  transition: transform .12s ease, box-shadow .12s ease, opacity .12s ease;
+}
+
+/* hover/tap */
+button:hover{ transform: translateY(-3px); box-shadow: 0 16px 30px rgba(45,89,230,0.16); }
+button:active{ transform: translateY(0); opacity:0.98; }
+
+/* Links */
+a {
+  display:block;
+  margin-top:10px;
+  text-align:center;
+  color:var(--accent);
+  text-decoration:none;
+  font-size:14px;
+  transition: color .12s ease, text-decoration .12s ease;
+}
+a:hover{ color:var(--accent-2); text-decoration:underline; }
+
+/* Small helper text */
+.small{
+  color:var(--muted);
+  font-size:13px;
+  margin-top:8px;
+  text-align:center;
+}
+
+/* Responsive tweaks */
+@media (max-width:480px){
+  .caixa{ padding:20px; border-radius:14px; }
+  input, button{ height:46px; border-radius:10px; }
+  h2{ font-size:18px; }
+}
+
+/* Optional: subtle divider if you need */
+.divider{
+  height:1px;
+  background: linear-gradient(90deg, rgba(0,0,0,0.04), rgba(0,0,0,0.02));
+  margin:14px 0;
+  border-radius:2px;
+}

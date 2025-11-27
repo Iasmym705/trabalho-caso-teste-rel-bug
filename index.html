@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Login</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="caixa">
+    <h2>Login</h2>
+
+    <input type="email" id="email" placeholder="E-mail">
+    <input type="password" id="senha" placeholder="Senha">
+
+    <button onclick="entrar()">Entrar</button>
+
+    <a href="reset.html">Esqueci minha senha</a>
+
+   
+    <a href="criar.html">Criar Conta</a>
+</div>
+
+<script>
+    function entrar() {
+        let email = document.getElementById("email").value;
+        let senha = document.getElementById("senha").value;
+
+        
+        window.location.href = "home.html";
+    }
+</script>
+
+</body>
+</html>

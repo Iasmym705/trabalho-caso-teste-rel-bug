@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Criar Conta</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="caixa">
+    <h2>Criar Conta</h2>
+
+  
+    <input type="text" id="nome" placeholder="Nome" style="margin-left: 50px;">
+    <input type="email" id="email" placeholder="E-mail" style="margin-left: 5px;">
+    <input type="password" id="senha" placeholder="Senha" style="margin-left: 100px;">
+
+    <button onclick="cadastrar()">Cadastrar</button>
+
+    <a href="index.html">Já tenho conta (Login)</a>
+</div>
+
+<script>
+function cadastrar() {
+    let nome = document.getElementById("nome").value;
+    let email = document.getElementById("email").value;
+    let senha = document.getElementById("senha").value;
+
+    
+    if (nome === "" || email === "" || senha === "") {
+        alert("Preencha todos os campos.");
+    } else {
+        alert("Conta criada com sucesso!");
+        window.location.href = "index.html";
+    }
+}
+</script>
+
+</body>
+</html>
